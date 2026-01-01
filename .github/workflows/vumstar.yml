@@ -1,0 +1,20 @@
+name: vumstar
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build-vumstar.yml
+    with:
+      upload-artifact: true
+      upload-tag: nightly
+    secrets: inherit
+
+  tag:
+    needs: build
+    uses: ./.github/workflows/flutter-tag-vumstar.yml
+    with:
+      upload-artifact: true
+      upload-tag: nightly
+    secrets: inherit
